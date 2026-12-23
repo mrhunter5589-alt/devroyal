@@ -1,0 +1,615 @@
+<!doctype html>
+<!-- DevRoyal: open this folder in Visual Studio Code, then right-click index.html and choose Open with Live Server. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1e1238">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DevRoyal - Learn Web Development, Python, Java & Freelancing Like Royalty">
+<meta property="og:description" content="Four complete courses in simple English: 125 lessons, 21 projects, quizzes, study plans and certificates. Free for learners.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill-rule='evenodd' fill='%231e1238' d='M10 8h19c12 0 21 10.5 21 24S41 56 29 56H10zM21 19h18v26H21z'/%3E%3Cpath fill='%23f2b705' d='M22.5 42V27l4.75 5.5L30 22.5l2.75 10L37.5 27v15z'/%3E%3Ccircle cx='30' cy='36' r='2.4' fill='%23d92662'/%3E%3C/svg%3E">
+<title>DevRoyal — Learn Web Development, Python, Java & Freelancing Like Royalty</title>
+<meta name="description" content="DevRoyal is an original learning website in simple English. Four complete paths: Web Development (35 lessons), Python (30), Java (30) and Freelancing (30) — 125 lessons, each with a project at every stage.">
+<script>
+(function(){try{
+  var email=localStorage.getItem('devroyal_session_v1');
+  var accounts=JSON.parse(localStorage.getItem('devroyal_accounts_v1')||'{}');
+  var guest=localStorage.getItem('devroyal_guest_v1')==='1';
+  if((!email||!accounts[email])&&!guest)document.documentElement.classList.add('locked');
+}catch(e){document.documentElement.classList.add('locked');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="DevRoyal home">
+      <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="DevRoyal logo: a letter D with a gold crown and ruby gem inside it">
+        <path fill-rule="evenodd" style="fill:var(--ink)" d="M10 8h19c12 0 21 10.5 21 24S41 56 29 56H10zM21 19h18v26H21z"/>
+        <path fill="#f2b705" d="M22.5 42V27l4.75 5.5L30 22.5l2.75 10L37.5 27v15z"/>
+        <circle cx="30" cy="36" r="2.4" fill="#d92662"/>
+      </svg>
+      <span>
+        <span class="logo-name">Dev<span>Royal</span><span class="logo-dot">.</span></span>
+        <span class="logo-tag">LEARN · BUILD · REIGN</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#courses">Courses</a>
+      <a href="#path">Learning Path</a>
+      <a href="#lessons">All Lessons</a>
+      <a href="#plan">Study Plan</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#path">Start Learning</a>
+    <div class="student-area" id="studentArea">
+      <span class="student-chip"><span class="avatar" id="studentAvatar" aria-hidden="true">S</span><span class="student-name" id="studentName">Student</span></span>
+      <button type="button" class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+</header>
+
+
+<!-- STUDENT ACCOUNT GATE -->
+<div id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-grid">
+      <div class="auth-brand">
+        <svg class="logo-mark logo-mark-lg" viewBox="0 0 64 64" role="img" aria-label="DevRoyal logo: a letter D with a gold crown and ruby gem inside it">
+          <path fill-rule="evenodd" fill="#ffffff" d="M10 8h19c12 0 21 10.5 21 24S41 56 29 56H10zM21 19h18v26H21z"/>
+          <path fill="#f2b705" d="M22.5 42V27l4.75 5.5L30 22.5l2.75 10L37.5 27v15z"/>
+          <circle cx="30" cy="36" r="2.4" fill="#d92662"/>
+        </svg>
+        <div style="margin-top:12px"><span class="logo-name">Dev<span style="color:var(--gold)">Royal</span><span class="logo-dot">.</span></span>
+        <span class="logo-tag" style="color:#a493cc">LEARN · BUILD · REIGN</span></div>
+        <h1>Your royal path starts with <span class="hl">your account.</span></h1>
+        <p>Create your free student account so your progress, quizzes, projects and study plan are saved — stop today and continue exactly where you left off. Just looking around? Continue as a guest below — no account needed.</p>
+        <div class="auth-stats">
+          <div class="auth-stat"><b>35</b><span>Web Development lessons</span></div>
+          <div class="auth-stat"><b>30</b><span>Python lessons</span></div>
+          <div class="auth-stat"><b>30</b><span>Java lessons</span></div>
+          <div class="auth-stat"><b>30</b><span>Freelancing lessons</span></div>
+          <div class="auth-stat"><b>21</b><span>Stage projects</span></div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <h2 id="authTitle">Create your student account</h2>
+        <p class="auth-sub" id="authSub">Free forever for learners. One minute, and Lesson 1 is yours.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="tabSignup" aria-selected="true">Sign up</button>
+          <button type="button" role="tab" id="tabLogin" aria-selected="false">Log in</button>
+        </div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="auth-error" id="signupError" role="alert"></div>
+          <div class="auth-field">
+            <label for="suName">Full name</label>
+            <input class="auth-input" id="suName" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan">
+          </div>
+          <div class="auth-field">
+            <label for="suEmail">Email address</label>
+            <input class="auth-input" id="suEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="auth-field">
+            <label for="suPassword">Password <span class="hint">— at least 8 characters</span></label>
+            <div class="pw-row">
+              <input class="auth-input" id="suPassword" type="password" autocomplete="new-password" placeholder="Create a strong password">
+              <button type="button" class="pw-toggle" data-pw="suPassword">Show</button>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="suConfirm">Confirm password</label>
+            <div class="pw-row">
+              <input class="auth-input" id="suConfirm" type="password" autocomplete="new-password" placeholder="Type the password again">
+              <button type="button" class="pw-toggle" data-pw="suConfirm">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit" id="signupBtn">Create account &amp; start learning →</button>
+          <p class="auth-switch">Already have an account? <button type="button" data-auth-tab="login">Log in</button></p>
+        </form>
+
+        <form class="auth-form" id="loginForm" novalidate hidden>
+          <div class="auth-error" id="loginError" role="alert"></div>
+          <div class="auth-field">
+            <label for="liEmail">Email address</label>
+            <input class="auth-input" id="liEmail" type="email" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="auth-field">
+            <label for="liPassword">Password</label>
+            <div class="pw-row">
+              <input class="auth-input" id="liPassword" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" class="pw-toggle" data-pw="liPassword">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit" id="loginBtn">Log in &amp; continue learning →</button>
+          <p class="auth-switch">New to DevRoyal? <button type="button" data-auth-tab="signup">Create an account</button></p>
+        </form>
+
+        <div class="guest-box">
+          <p>Just looking around?</p>
+          <button type="button" class="btn btn-gold guest-btn" id="guestBtn">Continue as Guest →</button>
+          <small>Guests can open every course and lesson without an account. Create a free account when you want your progress saved.</small>
+        </div>
+        <p class="auth-note">Your account and progress are saved in this browser on this device, so keep your password safe — it cannot be reset by email.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <div class="guest-banner" id="guestBanner">
+    <div class="wrap">
+      <p>You are browsing as a guest. <span>Every course is open — create a free account to save your progress.</span></p>
+      <button type="button" class="btn btn-gold" id="guestSignupBtn">Create free account</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="greeting" id="greeting"></p>
+        <div class="subject-switch" role="group" aria-label="Choose your subject">
+          <button type="button" data-subject="web" aria-pressed="true">Web Development</button>
+          <button type="button" data-subject="python" aria-pressed="false">Python</button>
+          <button type="button" data-subject="java" aria-pressed="false">Java</button>
+          <button type="button" data-subject="freelancing" aria-pressed="false">Freelancing</button>
+        </div>
+        <br>
+        <span class="eyebrow" id="heroEyebrow"><i></i> Web Development · All 35 lessons live</span>
+        <h1 id="heroTitle">Learn web development <span class="hl">like royalty</span> — one clear <span class="blue">step</span> at a time.</h1>
+        <p class="hero-sub" id="heroSub">No scattered videos. No guessing what comes next. DevRoyal gives you a structured royal path, a short lesson for today, hands-on practice, and a real project at every stage — all in simple English.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lessons">Start Lesson 1 →</a>
+          <a class="btn" href="#path">See the full path</a>
+        </div>
+        <p class="hero-note" id="heroNote"><b>6 stages · 35 lessons · 6 projects.</b> Every lesson is written and ready below — read, copy the code, do the task, pass the quiz.</p>
+      </div>
+
+      <div class="browser" aria-label="Preview of the DevRoyal learner dashboard">
+        <div class="browser-bar">
+          <span class="dot" style="background:#d92662"></span>
+          <span class="dot" style="background:#f2b705"></span>
+          <span class="dot" style="background:#f2b705"></span>
+          <span class="url">devroyal.learn/dashboard</span>
+        </div>
+        <div class="browser-body">
+          <div class="today">
+            <div>
+              <small id="dashStage">Today's step · Stage 1</small>
+              <h3 id="dashTitle">How the web works</h3>
+            </div>
+            <span class="chip" id="dashTime">20 min</span>
+          </div>
+          <div class="progress" role="img" aria-label="Course progress"><i id="dashBar" style="width:0"></i></div>
+          <div class="progress-label"><span id="dashPathName">Web Development path</span><span id="dashLabel">0% · Lesson 1 of 35</span></div>
+          <div class="code-card" id="dashCode"><span class="c">&lt;!-- your first page --&gt;</span>
+<span class="t">&lt;h1&gt;</span>Hello, I am learning to code<span class="t">&lt;/h1&gt;</span>
+<span class="t">&lt;p&gt;</span>This page was built by me.<span class="t">&lt;/p&gt;</span>
+<span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#projects"</span><span class="t">&gt;</span>See my work<span class="t">&lt;/a&gt;</span></div>
+          <div class="mini-steps">
+            <div class="mini-step done"><b>Course</b><span id="dashCourse">✓ All 35 lessons ready</span></div>
+            <div class="mini-step now"><b>Now</b><span id="dashNow">Lesson 1 · How the web works</span></div>
+            <div class="mini-step"><b>Next</b><span id="dashNext">Lesson 2 · Tags &amp; attributes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULA -->
+  <section style="padding-top:26px">
+    <div class="wrap">
+      <div class="formula">
+        <div>
+          <h2>The royal formula: <span>learn, practise, build, prove it.</span></h2>
+          <p>Every topic on DevRoyal follows the same rhythm, so you always know what to do next — and you finish with work you can show.</p>
+        </div>
+        <div class="formula-steps">
+          <div class="fstep"><span class="n">01</span><h3>Learn</h3><p>A short, original lesson in simple English with clear examples.</p></div>
+          <div class="fstep"><span class="n">02</span><h3>Practise</h3><p>Small exercises and a quick quiz right after each lesson.</p></div>
+          <div class="fstep"><span class="n">03</span><h3>Build</h3><p>A project unlocks at the end of every stage.</p></div>
+          <div class="fstep"><span class="n">04</span><h3>Prove it</h3><p>Your portfolio grows as your skills grow.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH -->
+  <section id="path">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker" id="pathKicker">The Web Development Path</span>
+        <h2 id="pathTitle">From your first tag to a live portfolio.</h2>
+        <p id="pathIntro">Six stages, in the right order. Tap any stage to see its lessons, what you will be able to do afterwards, and the project you will build. Tap a lesson name to open it in the lesson library.</p>
+        <div class="subject-switch" role="group" aria-label="Choose your subject" style="margin-top:20px">
+          <button type="button" data-subject="web" aria-pressed="true">Web Development</button>
+          <button type="button" data-subject="python" aria-pressed="false">Python</button>
+          <button type="button" data-subject="java" aria-pressed="false">Java</button>
+          <button type="button" data-subject="freelancing" aria-pressed="false">Freelancing</button>
+        </div>
+      </div>
+      <div class="path-grid">
+        <div class="stage-list" role="tablist" aria-label="Course stages" id="stageList"></div>
+        <article class="stage-detail" id="stageDetail" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE LESSON -->
+  <section class="lesson-sec" id="lesson">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Sample Lesson · Web Development, Stage 1</span>
+        <h2>Try it now: build your first web page.</h2>
+        <p>This is exactly how a DevRoyal lesson feels — read a little, write real code, see the result instantly, then check yourself with a quiz.</p>
+      </div>
+      <div class="lesson-grid">
+        <div class="lesson-copy">
+          <h3>What is HTML?</h3>
+          <p>HTML is the language that gives a web page its <b>structure</b>. Every heading, paragraph, image and link on a page is an HTML element.</p>
+          <p>An element has an opening tag like <code>&lt;h1&gt;</code>, your content, and a closing tag like <code>&lt;/h1&gt;</code>. The browser reads these tags and draws the page.</p>
+          <p><b>Your task:</b> change the heading and paragraph in the editor, then press <b>Run</b> and watch the preview update.</p>
+          <ul class="task-list">
+            <li><span class="box">✓</span><span>Read the lesson above</span></li>
+            <li><span class="box">2</span><span>Edit the code and press Run</span></li>
+            <li><span class="box">3</span><span>Add one more paragraph about your goal</span></li>
+            <li><span class="box">4</span><span>Answer the quiz below</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="playground">
+            <div class="pg-bar">
+              <span class="file">index.html</span>
+              <span class="spacer"></span>
+              <button class="pg-btn" id="resetBtn" type="button">Reset code</button>
+              <button class="pg-btn run" id="runBtn" type="button">▶ Run</button>
+            </div>
+            <textarea id="editor" spellcheck="false" aria-label="HTML code editor">&lt;h1&gt;Hello, I am learning to code&lt;/h1&gt;
+&lt;p&gt;This is my very first web page.
+I built it myself with HTML.&lt;/p&gt;
+&lt;p&gt;My goal: become a web developer.&lt;/p&gt;</textarea>
+            <div class="preview-wrap">
+              <div class="preview-label">Live preview</div>
+              <div id="preview" aria-label="Preview of your code"></div>
+            </div>
+          </div>
+
+          <div class="quiz">
+            <h3>Quick check</h3>
+            <p>Three questions. Tap an answer to see if you are right.</p>
+            <div id="quizBox"></div>
+            <p class="quiz-score" id="quizScore" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSON LIBRARY -->
+  <section id="lessons">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">The Full Course</span>
+        <h2 id="lessonsTitle">All 35 lessons, written and ready.</h2>
+        <p id="lessonsIntro">Every lesson follows the royal formula: a short explanation in simple English, key ideas, real code you can copy, a hands-on task, and a quick quiz. Work through them in order, or jump to any stage.</p>
+      </div>
+
+      <div class="lesson-controls">
+        <div class="subject-switch" role="group" aria-label="Choose your subject">
+          <button type="button" data-subject="web" aria-pressed="true">Web Development</button>
+          <button type="button" data-subject="python" aria-pressed="false">Python</button>
+          <button type="button" data-subject="java" aria-pressed="false">Java</button>
+          <button type="button" data-subject="freelancing" aria-pressed="false">Freelancing</button>
+        </div>
+        <div class="seg" id="stageFilter" role="group" aria-label="Filter lessons by stage">
+          <button type="button" data-v="all" aria-pressed="true">All stages</button>
+          <button type="button" data-v="0" aria-pressed="false">1 · HTML</button>
+          <button type="button" data-v="1" aria-pressed="false">2 · CSS</button>
+          <button type="button" data-v="2" aria-pressed="false">3 · Responsive</button>
+          <button type="button" data-v="3" aria-pressed="false">4 · JavaScript</button>
+          <button type="button" data-v="4" aria-pressed="false">5 · Interactive</button>
+          <button type="button" data-v="5" aria-pressed="false">6 · Ship it</button>
+        </div>
+        <input class="lesson-search" id="lessonSearch" type="search" placeholder="Search lessons… e.g. flexbox" aria-label="Search lessons">
+      </div>
+
+      <div class="course-progress">
+        <b id="progressText">0 of 35 lessons complete</b>
+        <div class="progress" role="img" aria-label="Lessons completed in your account"><i id="progressBar"></i></div>
+        <small id="progressHint">Create a free account to save your progress.</small>
+        <small id="projectsText"></small>
+      </div>
+
+      <div class="lesson-browser">
+        <div class="lesson-list" id="lessonList" aria-label="Lesson list"></div>
+        <article class="lesson-detail" id="lessonDetail" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CERTIFICATE -->
+  <section class="cert-sec" id="certificate">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Certificate</span>
+        <h2>Finish a course, earn your certificate.</h2>
+        <p>When a logged-in student completes every lesson in a course, their DevRoyal certificate appears here with their name, the course and the completion date.</p>
+      </div>
+      <div id="certBody"></div>
+    </div>
+  </section>
+
+  <!-- STUDY PLAN -->
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Weekly Study Plan</span>
+        <h2>How much time do you have? We plan around it.</h2>
+        <p>Choose your daily time and your goal. DevRoyal turns the path into a realistic week — consistency beats intensity.</p>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-form">
+          <div class="field">
+            <label>Time per day</label>
+            <div class="seg" id="timeSeg">
+              <button type="button" data-v="30" aria-pressed="false">30 minutes</button>
+              <button type="button" data-v="60" aria-pressed="true">1 hour</button>
+              <button type="button" data-v="120" aria-pressed="false">2 hours</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Days per week</label>
+            <div class="seg" id="daysSeg">
+              <button type="button" data-v="3" aria-pressed="false">3 days</button>
+              <button type="button" data-v="5" aria-pressed="true">5 days</button>
+              <button type="button" data-v="6" aria-pressed="false">6 days</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Your goal <span class="hint">— this shapes your projects</span></label>
+            <div class="seg" id="goalSeg">
+              <button type="button" data-v="job" aria-pressed="true">First job</button>
+              <button type="button" data-v="freelance" aria-pressed="false">Freelancing</button>
+              <button type="button" data-v="personal" aria-pressed="false">Personal projects</button>
+            </div>
+          </div>
+        </div>
+        <div class="plan-out" aria-live="polite">
+          <h3 id="planTitle">Your week: <span>5 hours</span></h3>
+          <p id="planSummary"></p>
+          <ul class="week" id="weekList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Four Complete Courses</span>
+        <h2>Choose your path. Every course is complete.</h2>
+        <p>Web Development, Python, Java and Freelancing — 125 original lessons in simple English, with a hands-on project at the end of every stage and a certificate when you finish.</p>
+      </div>
+      <div class="next-grid">
+        <article class="next-card live">
+          <span class="order">1</span>
+          <span class="status">● Full course · Free</span>
+          <h3>Web Development</h3>
+          <p>HTML, CSS, JavaScript, Git and deployment — from your first tag to a live portfolio you can show the world.</p>
+          <div class="course-meta"><span>35 lessons</span><span>6 stages</span><span>6 projects</span></div>
+          <button type="button" class="btn btn-primary" data-subject-link="web">Start Web Development →</button>
+        </article>
+        <article class="next-card live">
+          <span class="order">2</span>
+          <span class="status">● Full course · Free</span>
+          <h3>Python</h3>
+          <p>Programming fundamentals, data, files and automation, finishing with a real task-manager app you build yourself.</p>
+          <div class="course-meta"><span>30 lessons</span><span>5 stages</span><span>5 projects</span></div>
+          <button type="button" class="btn btn-primary" data-subject-link="python">Start Python →</button>
+        </article>
+        <article class="next-card live">
+          <span class="order">3</span>
+          <span class="status">● Full course · Free</span>
+          <h3>Java</h3>
+          <p>Foundations, object-oriented design, collections and files — the language behind Android apps, banking systems and university computer science.</p>
+          <div class="course-meta"><span>30 lessons</span><span>5 stages</span><span>5 projects</span></div>
+          <button type="button" class="btn btn-primary" data-subject-link="java">Start Java →</button>
+        </article>
+        <article class="next-card live">
+          <span class="order">4</span>
+          <span class="status">● Full course · Free</span>
+          <h3>Freelancing</h3>
+          <p>Start right, build proof, find clients, deliver like a professional and grow safely — honest guidance, no fake income promises.</p>
+          <div class="course-meta"><span>30 lessons</span><span>5 stages</span><span>5 projects</span></div>
+          <button type="button" class="btn btn-primary" data-subject-link="freelancing">Start Freelancing →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- HOW DEVROYAL WORKS -->
+  <section class="how-sec" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How DevRoyal Works</span>
+        <h2>A clear path, from first lesson to certificate.</h2>
+        <p>No scattered videos and no guessing what comes next. DevRoyal puts every topic in the right order, teaches it in simple English, and makes you practise and build as you go.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <h3>Your journey, <span>step by step</span></h3>
+          <ol class="steps">
+            <li><div><h4>Pick your path</h4><p>Choose Web Development, Python, Java or Freelancing. Every course is complete and free, and you can switch paths at any time — your progress in each one is kept separately.</p></div></li>
+            <li><div><h4>Learn in simple English</h4><p>Each lesson is short and original: a clear explanation, the key ideas, and a real example you can copy and try yourself.</p></div></li>
+            <li><div><h4>Practise and build</h4><p>Do the hands-on task, pass the quick quiz, and finish a real project at the end of every stage — 21 projects across the four courses.</p></div></li>
+            <li><div><h4>Track progress, earn your certificate</h4><p>Create a free account and DevRoyal saves your lessons, quizzes, projects and study plan. Finish every lesson in a course and your named certificate appears automatically.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="how-card">
+          <h3>Why learn with <span>DevRoyal?</span></h3>
+          <ol class="steps">
+            <li><div><h4>The right order, always</h4><p>Stages build on each other, so you never meet an advanced topic before its foundations. One clear step at a time.</p></div></li>
+            <li><div><h4>English you can actually follow</h4><p>Lessons are written for beginners learning in English — short sentences, everyday words, and every technical term explained when it first appears.</p></div></li>
+            <li><div><h4>Proof, not just theory</h4><p>Stage projects turn knowledge into work you can show: a portfolio site, a Python app, a Java program, a freelancing profile with real samples.</p></div></li>
+            <li><div><h4>A plan that fits your life</h4><p>Tell DevRoyal how much time you have each day and it builds a realistic weekly study plan around your goal.</p></div></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div class="phase"><span class="ph">4 Courses</span><h4>Web · Python · Java · Freelancing</h4><p>Four complete paths for builders, programmers and future freelancers.</p></div>
+        <div class="phase"><span class="ph">125 Lessons</span><h4>Written and ready</h4><p>Every lesson includes an explanation, key ideas, an example, a task and a quiz.</p></div>
+        <div class="phase"><span class="ph">21 Projects</span><h4>Build at every stage</h4><p>A project unlocks at the end of each stage, so your portfolio grows with your skills.</p></div>
+        <div class="phase"><span class="ph">Free Forever</span><h4>For every learner</h4><p>All courses, quizzes, study plans and certificates are free. Guests can look around without an account.</p></div>
+      </div>
+
+      <div class="brand-row">
+        <svg class="logo-mark logo-mark-lg" viewBox="0 0 64 64" role="img" aria-label="DevRoyal logo: a letter D with a gold crown and ruby gem inside it">
+          <path fill-rule="evenodd" fill="#ffffff" d="M10 8h19c12 0 21 10.5 21 24S41 56 29 56H10zM21 19h18v26H21z"/>
+          <path fill="#f2b705" d="M22.5 42V27l4.75 5.5L30 22.5l2.75 10L37.5 27v15z"/>
+          <circle cx="30" cy="36" r="2.4" fill="#d92662"/>
+        </svg>
+        <div>
+          <span class="logo-name">Dev<span style="color:var(--gold)">Royal</span><span class="logo-dot">.</span></span>
+          <p style="color:#bdb0e0;font-weight:500;font-size:.94rem;margin-top:5px;max-width:30rem">About DevRoyal: an original learning website built for beginners. The mark is a bold <b>D</b> for Dev with a gold crown inside it for Royal, and a ruby gem set into the crown — code, raised to royalty. Learn · Build · Reign.</p>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#1e1238"></i>Royal Ink</span>
+          <span class="swatch"><i style="background:#6d28d9"></i>Royal Purple</span>
+          <span class="swatch"><i style="background:#f2b705"></i>Crown Gold</span>
+          <span class="swatch"><i style="background:#d92662"></i>Ruby</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Frequently Asked Questions</span>
+        <h2>Questions? Start here.</h2>
+        <p>Everything a new learner usually asks before Lesson 1.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is DevRoyal really free?</summary>
+          <p class="faq-a">Yes. All four courses — <b>125 lessons and 21 projects</b> — plus quizzes, study plans and certificates are free for learners. There is nothing to pay and no card is ever asked for.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need an account to learn?</summary>
+          <p class="faq-a">No. Choose <b>Continue as Guest</b> and every course and lesson opens without an account. Create a free account when you want DevRoyal to save your progress, quizzes, projects and study plan so you can continue where you left off.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which course should I start with?</summary>
+          <p class="faq-a">New to coding? Start with <b>Web Development</b> — you see results in your browser from Lesson 1. Interested in programming, data or automation? Choose <b>Python</b>. Studying computer science or aiming at Android and enterprise jobs? Choose <b>Java</b>. Already have a skill and want clients? Choose <b>Freelancing</b>. You can switch paths at any time; progress is saved separately for each course.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does a course take?</summary>
+          <p class="faq-a">It depends on your pace. Most lessons take <b>20–40 minutes</b>. At one hour a day, five days a week, a 30-lesson course takes roughly <b>6–10 weeks</b> including projects. Use the <b>Study Plan</b> section above to build a week that fits your life.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I earn a certificate?</summary>
+          <p class="faq-a">Log in with your free account and complete <b>every lesson</b> in a course. Your certificate then appears in the Certificate section with your name, the course and the completion date — ready to show with pride.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where is my progress saved?</summary>
+          <p class="faq-a">Your account and progress are saved <b>in this browser on this device</b>, so use the same browser to continue, and keep your password safe — it cannot be reset by email. Guest progress carries into your account when you sign up.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I learn on my phone?</summary>
+          <p class="faq-a">Yes. DevRoyal is designed for phones first: lessons, quizzes and the code playground all work on a small screen. For bigger projects, a laptop makes typing code easier — but it is never required to start.</p>
+        </details>
+        <details class="faq-item">
+          <summary>My English is not strong. Can I still learn?</summary>
+          <p class="faq-a">Yes — DevRoyal is written for you. Lessons use <b>simple, short English</b>, explain every technical word when it first appears, and show an example for every idea. Learning to code and improving your English happen together here.</p>
+        </details>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <h2>Your crown is waiting.</h2>
+          <p>Pick a path, finish Lesson 1 today, and build something real by the end of Stage 1. Learn · Build · Reign.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#lessons">Start Lesson 1 →</a>
+          <a class="btn" href="#courses">See all four courses</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="logo" href="#top" aria-label="DevRoyal home">
+          <svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="DevRoyal logo: a letter D with a gold crown and ruby gem inside it">
+            <path fill-rule="evenodd" style="fill:var(--ink)" d="M10 8h19c12 0 21 10.5 21 24S41 56 29 56H10zM21 19h18v26H21z"/>
+            <path fill="#f2b705" d="M22.5 42V27l4.75 5.5L30 22.5l2.75 10L37.5 27v15z"/>
+            <circle cx="30" cy="36" r="2.4" fill="#d92662"/>
+          </svg>
+          <span><span class="logo-name">Dev<span>Royal</span><span class="logo-dot">.</span></span>
+          <span class="logo-tag">LEARN · BUILD · REIGN</span></span>
+        </a>
+        <p style="color:var(--muted);font-weight:500;max-width:24rem;margin-top:14px;font-size:.95rem">About DevRoyal: an original learning website for beginners. Four complete courses in simple English — 125 lessons, 21 projects, quizzes, study plans and certificates, free for every learner.</p>
+        <p style="color:var(--muted);font-weight:500;max-width:24rem;margin-top:10px;font-size:.95rem">Questions? The <a href="#faq" style="color:var(--royal);font-weight:800">FAQ</a> answers what new learners ask most.</p>
+      </div>
+      <nav class="foot-col" aria-label="Courses">
+        <h3>Courses</h3>
+        <ul>
+          <li><button type="button" class="foot-course" data-subject-link="web">Web Development · 35 lessons</button></li>
+          <li><button type="button" class="foot-course" data-subject-link="python">Python · 30 lessons</button></li>
+          <li><button type="button" class="foot-course" data-subject-link="java">Java · 30 lessons</button></li>
+          <li><button type="button" class="foot-course" data-subject-link="freelancing">Freelancing · 30 lessons</button></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Learn">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="#path">Learning Path</a></li>
+          <li><a href="#lessons">All Lessons</a></li>
+          <li><a href="#lesson">Sample Lesson</a></li>
+          <li><a href="#plan">Study Plan</a></li>
+          <li><a href="#certificate">Certificate</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Help">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#how">How DevRoyal Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#courses">All Courses</a></li>
+          <li><a href="#top">Back to Top</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© 2026 DevRoyal. Learn · Practise · Build · Prove it.</span>
+      <span class="mono">Web Development → Python → Java → Freelancing</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
